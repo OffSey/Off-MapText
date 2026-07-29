@@ -4,12 +4,12 @@ Config.FillAlpha = 150
 Config.BorderScale = 0.0001
 Config.BorderAlpha = 255
 Config.Pad = 25.0
-Config.TextPadFactor = 1.0 -- marge de securite autour des textes, en multiple de la plus grande taille de police (evite que les glyphes soient rognes)
+Config.TextPadFactor = 1.0 -- safety margin around text, as a multiple of the largest font size (prevents glyphs from being clipped)
 Config.FlipY = true
 Config.PlayerCheckInterval = 2000
 Config.AtlasSize = 4096
 
--- Polices disponibles (polices systeme, pas besoin de fichier TTF)
+-- Available fonts (system fonts, no TTF file needed)
 Config.Fonts = {
     'Arial',
     'Verdana',
