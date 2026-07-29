@@ -1,8 +1,8 @@
-# MapText
+# Off-MapText
 
-Draw custom **text labels** on the GTA V minimap and pause map in FiveM — district names, custom POIs, faction turf tags, event banners, anything you want written directly on the map.
+Draw custom **text labels** on the GTA V minimap and pause map in FiveM - district names, custom POIs, faction turf tags, event banners, anything you want written directly on the map.
 
-Full control per label: **font, size, bold, RGB color, opacity, alignment, rotation and outline.** Everything is drawn at runtime on a canvas — no pre-made images required.
+Full control per label: **font, size, bold, RGB color, opacity, alignment, rotation and outline.** Everything is drawn at runtime on a canvas - no pre-made images required.
 
 ![type: client](https://img.shields.io/badge/side-client-blue) ![lua](https://img.shields.io/badge/lua-5.4-blue)
 
@@ -11,7 +11,7 @@ Full control per label: **font, size, bold, RGB color, opacity, alignment, rotat
 ## Features
 
 - **Custom text labels** placed at any in-game world coordinate.
-- **6 built-in system fonts** out of the box (Arial, Verdana, Georgia, Courier New, Trebuchet MS, Comic Sans MS) — no `.ttf` files needed.
+- **6 built-in system fonts** out of the box (Arial, Verdana, Georgia, Courier New, Trebuchet MS, Comic Sans MS) - no `.ttf` files needed.
 - **Custom `.ttf`/`.otf` fonts supported** if you want your own branding (see [Using custom fonts](#using-custom-fonts)).
 - **Per-text color (RGB), opacity, size, bold, alignment and rotation.**
 - **Optional outline/stroke** (its own color, opacity and thickness) for readability over any map background.
@@ -27,9 +27,9 @@ Full control per label: **font, size, bold, RGB color, opacity, alignment, rotat
 
 ## How it works
 
-Because `DrawText` is **not** rendered on the pause map, MapText uses the runtime-texture overlay technique:
+Because `DrawText` is **not** rendered on the pause map, Off-MapText uses the runtime-texture overlay technique:
 
-1. For every text label, its position is projected into an offscreen browser (**DUI**) that renders it on a `<canvas>` (transparent background) — `html/text.html` + `html/text.js`.
+1. For every text label, its position is projected into an offscreen browser (**DUI**) that renders it on a `<canvas>` (transparent background) - `html/text.html` + `html/text.js`.
 2. The DUI is converted to a **runtime texture** (`CreateRuntimeTextureFromDuiHandle`).
 3. The texture is placed on the map through a **scaleform overlay** (`MINIMAP_LOADER.gfx` → `ADD_SCALED_OVERLAY`).
 4. All labels share **one atlas texture**, rebuilt whenever a label is added, removed or updated.
@@ -49,9 +49,9 @@ Because `DrawText` is **not** rendered on the pause map, MapText uses the runtim
 2. Make sure **`MINIMAP_LOADER.gfx`** is in the folder (next to `fxmanifest.lua`).
 3. Add it to your `server.cfg`:
    ```cfg
-   ensure MapText
+   ensure Off-MapText
    ```
-   > The export/resource name is your **folder name**. If you keep the folder as `MapText`, use `exports['MapText']`. Rename consistently if you use another folder name.
+   > The export/resource name is your **folder name**. If you keep the folder as `Off-MapText`, use `exports['Off-MapText']`. Rename consistently if you use another folder name.
 
 ---
 
@@ -89,7 +89,7 @@ Config.Fonts = {
 }
 ```
 
-These are system fonts bundled with the CEF/Chromium browser FiveM uses for DUI — **no font file to ship**, they just work.
+These are system fonts bundled with the CEF/Chromium browser FiveM uses for DUI - **no font file to ship**, they just work.
 
 ### Text label format
 
@@ -112,19 +112,19 @@ These are system fonts bundled with the CEF/Chromium browser FiveM uses for DUI 
 }
 ```
 
-> Labels are **2D** (X/Y position only). There is no hover/enter/exit detection — MapText is a display-only resource.
+> Labels are **2D** (X/Y position only). There is no hover/enter/exit detection - Off-MapText is a display-only resource.
 
 ---
 
 ## Exports
 
-All exports are **client-side**. Replace `MapText` with your resource folder name.
+All exports are **client-side**. Replace `Off-MapText` with your resource folder name.
 
 ### `addText(data)`
 Creates and renders a text label. Returns a numeric `id` (or `nil` if invalid).
 
 ```lua
-local id = exports['MapText']:addText({
+local id = exports['Off-MapText']:addText({
     text = 'Vespucci',
     font = 'Georgia',
     size = 30,
@@ -138,14 +138,14 @@ local id = exports['MapText']:addText({
 Removes a label by id. Returns `true` if it existed.
 
 ```lua
-exports['MapText']:removeText(id)
+exports['Off-MapText']:removeText(id)
 ```
 
 ### `updateText(id, data)`
 Replaces an existing label's data (position, text, style, ...) and redraws it. Returns `true` if it existed.
 
 ```lua
-exports['MapText']:updateText(id, {
+exports['Off-MapText']:updateText(id, {
     text = 'Vespucci (contested)',
     font = 'Georgia',
     size = 30,
@@ -159,7 +159,7 @@ exports['MapText']:updateText(id, {
 Removes every label.
 
 ```lua
-exports['MapText']:clearTexts()
+exports['Off-MapText']:clearTexts()
 ```
 
 ---
@@ -182,7 +182,7 @@ end)
 
 The 6 built-in fonts require no setup because they're preinstalled in the CEF/Chromium engine FiveM uses for DUI. If you want your **own** `.ttf`/`.otf` font (a branded/stylized font for your server), you need to load it in the DUI page with a standard CSS `@font-face`. Two ways to do it:
 
-### Option A — Local font file (recommended)
+### Option A - Local font file (recommended)
 
 1. Create a `html/fonts/` folder and drop your font file in it, e.g. `html/fonts/MyFont.ttf`.
 2. Register it in `fxmanifest.lua` so it's shipped to the client:
@@ -230,7 +230,7 @@ The 6 built-in fonts require no setup because they're preinstalled in the CEF/Ch
    { text = 'Custom Font!', font = 'MyFont', size = 32, x = 0.0, y = 0.0 }
    ```
 
-### Option B — Embedded (base64) font
+### Option B - Embedded (base64) font
 
 If you'd rather not ship a separate file, you can inline the font directly as base64 inside the `@font-face` `src`, avoiding an extra network/file request:
 
@@ -252,7 +252,7 @@ This makes `text.html` heavier but keeps everything in a single file. Use an onl
 ## File structure
 
 ```
-MapText/
+Off-MapText/
 ├─ fxmanifest.lua
 ├─ config.lua          -- settings + Config.TestTexts
 ├─ test.lua            -- example loader
@@ -272,7 +272,7 @@ MapText/
 - **All labels share one atlas texture.** Every label is drawn into a single DUI (one Chromium process total, regardless of label count) and displayed as one scaleform sprite. Sharpness depends on how much of the map the labels span: labels spread across the whole map get fewer pixels each than labels clustered in one district. Raise `AtlasSize` (e.g. `8192`) if text looks blurry once zoomed in, at the cost of more VRAM.
 - **Adding or removing a label redraws the whole atlas.** Changes made in the same frame are batched into a single rebuild, so adding many labels at once is cheap. Avoid adding labels one-per-frame in a loop.
 - **Labels are 2D.** Only X/Y is used; there's no altitude/room separation.
-- **No interaction/events.** MapText only draws; it does not detect hover or player proximity (see MapZones if you need that).
+- **No interaction/events.** Off-MapText only draws; it does not detect hover or player proximity (see MapZones if you need that).
 
 ---
 
