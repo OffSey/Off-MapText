@@ -19,7 +19,9 @@ Full control per label: **font, size, bold, RGB color, opacity, alignment, rotat
 - Simple **exports API** to add / remove / update / clear text labels at runtime.
 
 ## Preview (Example)
-<img width="800" height="753" alt="image" src="https://github.com/user-attachments/assets/9d8260f7-e962-4d40-99c7-5c13a2edadd9" />
+<img width="344" height="244" alt="image" src="https://github.com/user-attachments/assets/84ab9bf1-b5c2-4a4d-93dc-92e51f19b5de" />
+<img width="710" height="561" alt="image" src="https://github.com/user-attachments/assets/9e97a023-0698-49fe-8855-e77115656f1f" />
+<img width="1138" height="461" alt="image" src="https://github.com/user-attachments/assets/4d834e88-2320-4af0-b241-6d5e4e86d706" />
 
 ---
 
